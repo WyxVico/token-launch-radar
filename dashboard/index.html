@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="scope" aria-hidden="true"><span class="sweep"></span><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by the expected value of the token they may one day launch.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" aria-label="How the implied value is modelled">
+  <strong>Implied value = TVL × category multiple × growth × maturity × breadth × P(launch)</strong>
+  <span>Category multiple and launch probability are fitted inside the snapshot itself: the median market-cap/TVL of tokenised peers, and the share of the category that already records a token. Growth damps the 7-day TVL move, maturity rewards years run without a token, breadth counts chains. Protocols whose token already trades are set aside, never ranked. “Records no token” is the snapshot’s record, not proof none exists.</span>
+</section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="Name, slug or chain…" autocomplete="off">
+  </label>
+  <label>Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label>Verdict
+    <select id="verdict">
+      <option value="">All verdicts</option>
+      <option>Farm now</option><option>Farm lightly</option>
+      <option>Watch</option><option>Skip for now</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Rank (implied value)</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day growth</option>
+      <option value="prob">Launch probability</option>
+      <option value="age">Time without a token</option>
+    </select>
+  </label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only ★</label>
+  <span class="count" id="count" role="status"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th data-sort="rank" class="num sortable">#</th>
+      <th>Protocol</th>
+      <th>Category</th>
+      <th data-sort="tvl" class="num sortable">TVL</th>
+      <th data-sort="change" class="num sortable">7d</th>
+      <th data-sort="age" class="num sortable">No-token age</th>
+      <th class="num">Multiple</th>
+      <th data-sort="prob" class="num sortable">P(launch)</th>
+      <th data-sort="rank" class="num sortable">Implied value</th>
+      <th>Verdict</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen the search or clear the verdict.</p>
+  <footer id="foot"></footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail">
+  <button class="close" id="close" aria-label="Close detail">×</button>
+  <div id="detail"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
