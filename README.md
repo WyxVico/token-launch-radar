@@ -1,5 +1,11 @@
 # Token Launch Radar
 
+[![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+![rank](https://make.fun/badge/token-radar-01/WyxVico/token-launch-radar/rank.svg)
+![reward](https://make.fun/badge/token-radar-01/WyxVico/token-launch-radar/reward.svg)
+
+An entry for the [token-radar-01 bounty on make.fun](https://make.fun/bounty/token-radar-01).
+
 A token-radar-01 entry: it reads the sealed DefiLlama snapshot, ranks the
 protocols that record no token by an implied launch value, and renders an
 offline dashboard with a six-step farm plan for every protocol on the board.
